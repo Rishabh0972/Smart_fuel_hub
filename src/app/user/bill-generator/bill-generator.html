@@ -1,0 +1,211 @@
+<div class="bill-container">
+
+  <div class="bill-card">
+
+    <div class="invoice-print">
+
+      <!-- Header -->
+
+      <div class="invoice-header">
+
+        <h1>⛽ GOYAL FILLING STATION</h1>
+
+        <p>Gate No. 938, NH-2, Jarauli Kalan</p>
+
+        <p>Firozabad, Uttar Pradesh - 283203</p>
+
+        <p>☎ +91 8000570972</p>
+
+        <p>GSTIN : 08ELDPG7430Q1Z9</p>
+
+      </div>
+
+      <hr>
+
+      <h2 class="invoice-title">CUSTOMER INVOICE</h2>
+
+      <!-- Invoice Details -->
+
+      <table class="info-table">
+
+        <tr>
+
+          <td><strong>Invoice No</strong></td>
+
+          <td>{{invoiceNo}}</td>
+
+          <td><strong>Date</strong></td>
+
+          <td>{{date}}</td>
+
+        </tr>
+
+        <tr>
+
+          <td><strong>Time</strong></td>
+
+          <td>{{time}}</td>
+
+          <td><strong>Payment</strong></td>
+
+          <td>Cash</td>
+
+        </tr>
+
+      </table>
+
+      <br>
+
+      <!-- Bill Details -->
+
+      <table class="bill-table">
+
+        <thead>
+
+          <tr>
+
+            <th>Description</th>
+
+            <th>Details</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr>
+
+            <td>Customer Name</td>
+
+            <td>{{customerName}}</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Vehicle Number</td>
+
+            <td>{{vehicleNumber}}</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Fuel Type</td>
+
+            <td>{{fuelType}}</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Quantity</td>
+
+            <td>{{quantity}} Litres</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Price / Litre</td>
+
+            <td>₹ {{price | number:'1.2-2'}}</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Subtotal</td>
+
+            <td>₹ {{subtotal | number:'1.2-2'}}</td>
+
+          </tr>
+
+          <tr>
+
+            <td>GST (18%)</td>
+
+            <td>₹ {{gst | number:'1.2-2'}}</td>
+
+          </tr>
+
+          <tr>
+
+            <td>Discount</td>
+
+            <td>₹ {{discount | number:'1.2-2'}}</td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+      <!-- Grand Total -->
+
+      <div class="grand-total">
+
+        <span>Grand Total</span>
+
+        <h1>₹ {{total | number:'1.2-2'}}</h1>
+
+      </div>
+
+      <!-- Footer -->
+
+      <div class="invoice-footer">
+
+        <div class="footer-left">
+
+          <p><strong>Served By</strong></p>
+
+          <p>Smart Fuel Hub</p>
+
+        </div>
+
+        <div class="footer-right">
+
+          <p><strong>Authorized Signature</strong></p>
+          <br>
+          <p>__________Rishabh_Goyal__________</p>
+
+        </div>
+
+      </div>
+
+      <div class="thankyou">
+
+        <h3>🙏 Thank You For Visiting 🙏</h3>
+
+        <p>Drive Safe • Visit Again</p>
+
+      </div>
+
+      <!-- Buttons -->
+
+      <div class="buttons">
+
+        <button
+          class="print-btn"
+          (click)="printBill()">
+
+          🖨 Print Invoice
+
+        </button>
+
+        <button
+          class="download-btn"
+          (click)="downloadPDF()">
+
+          📥 Download PDF
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

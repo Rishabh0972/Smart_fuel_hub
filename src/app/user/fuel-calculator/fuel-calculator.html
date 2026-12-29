@@ -1,0 +1,152 @@
+<div class="fuel-container">
+
+  <div class="fuel-card">
+
+    <h1>⛽ Fuel Calculator</h1>
+
+    <p>Calculate fuel cost and generate customer bills.</p>
+
+    <div class="form-grid">
+
+      <!-- Vehicle Number -->
+
+      <div class="form-group">
+
+        <label>Vehicle Number</label>
+
+        <input
+          type="text"
+          [(ngModel)]="vehicleNumber"
+          placeholder="RJ14 AB 1234">
+
+      </div>
+
+      <!-- Customer Name -->
+
+      <div class="form-group">
+
+        <label>Customer Name</label>
+
+        <input
+          type="text"
+          [(ngModel)]="customerName"
+          placeholder="Enter customer name">
+
+      </div>
+
+      <!-- Fuel Type -->
+
+      <div class="form-group">
+
+        <label>Fuel Type</label>
+
+        <select
+          [(ngModel)]="fuelType"
+          (change)="updatePrice()">
+
+          <option value="Petrol">Petrol</option>
+
+          <option value="Diesel">Diesel</option>
+
+          <option value="EV">EV Charging</option>
+
+        </select>
+
+      </div>
+
+      <!-- Quantity -->
+
+      <div class="form-group">
+
+        <label>Quantity (Litres)</label>
+
+        <input
+          type="number"
+          [(ngModel)]="quantity"
+          (input)="calculate()"
+          placeholder="Enter quantity">
+
+      </div>
+
+      <!-- Price -->
+
+      <div class="form-group">
+
+        <label>Current Price (₹)</label>
+
+        <input
+          type="number"
+          [value]="price"
+          readonly>
+
+      </div>
+
+      <!-- Discount -->
+
+      <div class="form-group">
+
+        <label>Discount (₹)</label>
+
+        <input
+          type="number"
+          [(ngModel)]="discount"
+          (input)="calculate()"
+          placeholder="Enter discount">
+
+      </div>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="button-group">
+
+      <button
+        class="calculate-btn"
+        (click)="calculate()">
+
+        Calculate
+
+      </button>
+
+      <button
+        class="bill-btn"
+        (click)="generateBill()">
+
+        Generate Bill
+
+      </button>
+
+      <button
+        class="reset-btn"
+        (click)="reset()">
+
+        Reset
+
+      </button>
+
+    </div>
+
+    <!-- Summary -->
+
+    <div class="result-card">
+
+      <h2>Calculation Summary</h2>
+
+      <p><strong>Price/Litre :</strong> ₹ {{price | number:'1.2-2'}}</p>
+
+      <p><strong>Subtotal :</strong> ₹ {{subtotal | number:'1.2-2'}}</p>
+
+      <p><strong>GST (18%) :</strong> ₹ {{gst | number:'1.2-2'}}</p>
+
+      <p><strong>Discount :</strong> ₹ {{discount | number:'1.2-2'}}</p>
+
+      <hr>
+
+      <h2>Total : ₹ {{total | number:'1.2-2'}}</h2>
+
+    </div>
+
+  </div>
+
+</div>

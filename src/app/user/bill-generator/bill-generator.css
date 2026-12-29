@@ -1,0 +1,248 @@
+.bill-container{
+    background:#eef3f9;
+    min-height:100vh;
+    padding:40px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+.bill-card{
+    width:850px;
+    background:#fff;
+    border-radius:18px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+/* ================= HEADER ================= */
+
+.invoice-header{
+    text-align:center;
+    border-bottom:3px solid #2563eb;
+    padding-bottom:20px;
+    margin-bottom:20px;
+}
+
+.invoice-header h1{
+    color:#2563eb;
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.invoice-header p{
+    margin:4px 0;
+    color:#555;
+    font-size:15px;
+}
+
+.invoice-title{
+    text-align:center;
+    color:#111827;
+    margin:20px 0;
+    font-size:28px;
+    letter-spacing:1px;
+}
+
+/* ================= INFO TABLE ================= */
+
+.info-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:25px;
+}
+
+.info-table td{
+    padding:12px;
+    border:1px solid #dcdcdc;
+    font-size:15px;
+}
+
+/* ================= BILL TABLE ================= */
+
+.bill-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:25px;
+}
+
+.bill-table th{
+    background:#2563eb;
+    color:white;
+    padding:14px;
+    text-align:left;
+    font-size:16px;
+}
+
+.bill-table td{
+    border:1px solid #ddd;
+    padding:14px;
+    font-size:16px;
+}
+
+.bill-table tr:nth-child(even){
+    background:#f8fafc;
+}
+
+/* ================= TOTAL ================= */
+
+.grand-total{
+    margin-top:25px;
+    border-top:3px solid #2563eb;
+    border-bottom:3px solid #2563eb;
+    padding:20px;
+    text-align:right;
+}
+
+.grand-total span{
+    font-size:18px;
+    color:#555;
+}
+
+.grand-total h1{
+    color:#16a34a;
+    font-size:40px;
+    margin-top:10px;
+}
+
+/* ================= FOOTER ================= */
+
+.invoice-footer{
+    display:flex;
+    justify-content:space-between;
+    margin-top:40px;
+    gap:40px;
+}
+
+.footer-left,
+.footer-right{
+    width:45%;
+}
+
+.footer-right hr{
+    margin-top:35px;
+}
+
+.thankyou{
+    text-align:center;
+    margin-top:35px;
+}
+
+.thankyou h3{
+    color:#2563eb;
+    margin-bottom:8px;
+}
+
+.thankyou p{
+    color:#666;
+}
+
+/* ================= BUTTONS ================= */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:35px;
+}
+
+.print-btn,
+.download-btn{
+
+    padding:14px 30px;
+
+    border:none;
+
+    border-radius:10px;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.print-btn{
+
+    background:#2563eb;
+
+}
+
+.download-btn{
+
+    background:#16a34a;
+
+}
+
+.print-btn:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+}
+
+.download-btn:hover{
+
+    background:#15803d;
+
+    transform:translateY(-2px);
+
+}
+
+/* ================= PRINT ================= */
+
+@media print{
+
+    body{
+
+        background:white;
+
+    }
+
+    .buttons{
+
+        display:none !important;
+
+    }
+
+    .bill-container{
+
+        padding:0;
+
+        background:white;
+
+    }
+
+    .bill-card{
+
+        width:100%;
+
+        box-shadow:none;
+
+        border:none;
+
+        border-radius:0;
+
+        padding:0;
+
+    }
+
+    .invoice-header{
+
+        border-bottom:2px solid black;
+
+    }
+
+    .grand-total{
+
+        border-top:2px solid black;
+
+        border-bottom:2px solid black;
+
+    }
+
+}

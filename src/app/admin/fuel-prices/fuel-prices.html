@@ -1,0 +1,83 @@
+<div class="fuel-price-page">
+
+    <h1>⛽ Fuel Price Management</h1>
+
+    <p class="subtitle">
+        Update fuel and service prices for the entire station.
+    </p>
+
+    <div class="price-card">
+
+        <div class="form-group">
+
+            <label>⛽ Petrol Price (₹/Litre)</label>
+
+            <input
+                type="number"
+                [(ngModel)]="prices.petrol">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>🛢 Diesel Price (₹/Litre)</label>
+
+            <input
+                type="number"
+                [(ngModel)]="prices.diesel">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>⚡ EV Charging (₹/Unit)</label>
+
+            <input
+                type="number"
+                [(ngModel)]="prices.ev">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>💨 Air Service (₹)</label>
+
+            <input
+                type="number"
+                [(ngModel)]="prices.air">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>🚿 Car Wash (₹)</label>
+
+            <input
+                type="number"
+                [(ngModel)]="prices.wash">
+
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="save-btn"
+                (click)="savePrices()">
+
+                💾 Save Prices
+
+            </button>
+
+            <button
+                class="reset-btn"
+                (click)="resetPrices()">
+
+                🔄 Reset Default
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

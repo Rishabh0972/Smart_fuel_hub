@@ -1,0 +1,105 @@
+<div class="dashboard">
+
+<div class="banner">
+
+<h1>
+
+👋 Welcome Back Rishabh
+
+</h1>
+
+<p>
+
+Manage your Fuel Station efficiently
+
+</p>
+
+</div>
+
+<div class="card-grid">
+
+<div
+
+class="card"
+
+*ngFor="let card of cards"
+
+[style.background]="card.color">
+
+<span class="material-icons">
+
+{{card.icon}}
+
+</span>
+
+<h3>
+
+{{card.title}}
+
+</h3>
+
+<h1>
+
+{{card.value}}
+
+</h1>
+
+<p>
+
+{{card.growth}}
+
+</p>
+
+</div>
+
+</div>
+
+<h2>
+
+Quick Actions
+
+</h2>
+
+<div class="action-grid">
+
+<button
+
+*ngFor="let item of actions"
+
+[routerLink]="item.route">
+
+<span class="material-icons">
+
+{{item.icon}}
+
+</span>
+
+{{item.title}}
+
+</button>
+
+</div>
+
+<h2 class="section-title">
+
+Revenue Analytics
+
+</h2>
+
+<mat-card class="chart-card">
+
+<canvas
+
+baseChart
+
+[type]="'line'"
+
+[data]="lineChartData"
+
+[options]="lineChartOptions">
+
+</canvas>
+
+</mat-card>
+
+</div>

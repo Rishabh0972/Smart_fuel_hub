@@ -1,0 +1,388 @@
+<div class="settings-page">
+
+    <div class="settings-header">
+
+        <h1>⚙ Settings</h1>
+
+        <p>Manage your Smart Fuel Hub preferences</p>
+
+    </div>
+
+    <div class="settings-container">
+
+        <!-- Sidebar -->
+
+        <div class="settings-menu">
+
+            <button
+                (click)="activeTab='profile'"
+                [class.active]="activeTab==='profile'">
+
+                👤 Profile
+
+            </button>
+
+            <button
+                (click)="activeTab='notification'"
+                [class.active]="activeTab==='notification'">
+
+                🔔 Notifications
+
+            </button>
+
+            <button
+                (click)="activeTab='security'"
+                [class.active]="activeTab==='security'">
+
+                🔒 Security
+
+            </button>
+
+            <button
+                (click)="activeTab='about'"
+                [class.active]="activeTab==='about'">
+
+                ℹ About
+
+            </button>
+
+        </div>
+
+        <!-- Content -->
+
+        <div class="settings-content">
+
+            <!-- Profile -->
+
+            <div *ngIf="activeTab==='profile'">
+
+    <h2>👤 User Profile</h2>
+
+    <div class="profile-form">
+
+        <div class="form-group">
+
+    <label>Username</label>
+
+    <input
+        type="text"
+        [(ngModel)]="profile.username">
+
+</div>
+
+        <div class="form-group">
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                [(ngModel)]="profile.name">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                [(ngModel)]="profile.email">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Phone</label>
+
+            <input
+                type="text"
+                [(ngModel)]="profile.phone">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Address</label>
+
+            <textarea
+                rows="3"
+                [(ngModel)]="profile.address">
+            </textarea>
+
+        </div>
+
+        <button
+            class="save-btn"
+            (click)="saveProfile()">
+
+            💾 Save Profile
+
+        </button>
+
+    </div>
+
+</div>
+            <!-- Notifications -->
+
+            <div *ngIf="activeTab==='notification'">
+
+    <h2>🔔 Notification Settings</h2>
+
+    <div class="notification-card">
+
+        <div class="notify-item">
+
+            <div>
+                <h3>Bill Generated</h3>
+                <p>Receive notification after generating a bill.</p>
+            </div>
+
+            <input
+                type="checkbox"
+                [(ngModel)]="notifications.billGenerated">
+
+        </div>
+
+        <div class="notify-item">
+
+            <div>
+                <h3>Low Fuel Alert</h3>
+                <p>Notify when inventory is running low.</p>
+            </div>
+
+            <input
+                type="checkbox"
+                [(ngModel)]="notifications.lowFuel">
+
+        </div>
+
+        <div class="notify-item">
+
+            <div>
+                <h3>Daily Report</h3>
+                <p>Enable daily sales summary notifications.</p>
+            </div>
+
+            <input
+                type="checkbox"
+                [(ngModel)]="notifications.dailyReport">
+
+        </div>
+
+        <div class="notify-item">
+
+            <div>
+                <h3>Weekly Report</h3>
+                <p>Enable weekly sales summary notifications.</p>
+            </div>
+
+            <input
+                type="checkbox"
+                [(ngModel)]="notifications.weeklyReport">
+
+        </div>
+
+        <div class="notify-item">
+
+            <div>
+                <h3>Sound Notification</h3>
+                <p>Play a sound when a notification is triggered.</p>
+            </div>
+
+            <input
+                type="checkbox"
+                [(ngModel)]="notifications.sound">
+
+        </div>
+
+        <button
+            class="save-btn"
+            (click)="saveNotifications()">
+
+            💾 Save Notification Settings
+
+        </button>
+
+    </div>
+
+</div>
+
+            <!-- Security -->
+
+          <div *ngIf="activeTab==='security'">
+
+    <h2>🔒 Security</h2>
+
+    <div class="profile-form">
+
+        <div class="form-group">
+
+            <label>Current Password</label>
+
+            <input
+                type="password"
+                [(ngModel)]="security.currentPassword"
+                placeholder="Enter current password">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>New Password</label>
+
+            <input
+                type="password"
+                [(ngModel)]="security.newPassword"
+                placeholder="Enter new password">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Confirm Password</label>
+
+            <input
+                type="password"
+                [(ngModel)]="security.confirmPassword"
+                placeholder="Confirm new password">
+
+        </div>
+
+        <button
+            class="save-btn"
+            (click)="changePassword()">
+
+            🔒 Update Password
+
+        </button>
+
+    </div>
+
+</div>
+
+            <!-- About -->
+
+           <div *ngIf="activeTab==='about'">
+
+    <h2>ℹ About Smart Fuel Hub</h2>
+
+    <div class="about-card">
+
+        <div class="about-logo">
+
+            ⛽
+
+        </div>
+
+        <h2>Smart Fuel Hub</h2>
+
+        <p class="version">
+
+            Version 1.0.0
+
+        </p>
+
+        <hr>
+
+        <table class="about-table">
+
+            <tr>
+
+                <td>Application</td>
+
+                <td>Smart Fuel Hub</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Framework</td>
+
+                <td>Angular 21</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Developer</td>
+
+                <td>Rishabh Goyal</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Project Type</td>
+
+                <td>BCA Major Project</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Database</td>
+
+                <td>Local Storage</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Current User</td>
+
+                <td>{{profile.username}}</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Version</td>
+
+                <td>1.0.0</td>
+
+            </tr>
+
+        </table>
+
+        <hr>
+
+        <div class="about-buttons">
+
+            <button
+                class="save-btn"
+                (click)="checkUpdates()">
+
+                🔄 Check for Updates
+
+            </button>
+
+            <button
+                class="download-btn"
+                (click)="clearCache()">
+
+                🗑 Clear Cache
+
+            </button>
+
+        </div>
+
+        <div class="copyright">
+
+            © 2026 Smart Fuel Hub
+
+            <br>
+
+            Designed & Developed by
+
+            <strong>Rishabh Goyal</strong>
+
+        </div>
+
+    </div>
+
+</div>
+        </div>
+
+    </div>
+
+</div>

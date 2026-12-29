@@ -1,0 +1,214 @@
+<div class="dashboard">
+
+  <!-- Header -->
+  <div class="dashboard-header">
+
+    <div>
+      <h1>📊 Admin Dashboard</h1>
+      <p>Welcome back, Administrator 👋</p>
+    </div>
+
+    <div class="date">
+      {{ today | date:'fullDate' }}
+    </div>
+
+  </div>
+
+  <!-- ===========================
+     Main Statistics
+=========================== -->
+
+<div class="stats-grid">
+
+  <div class="stat-card revenue">
+    <h3>💰 Total Revenue</h3>
+    <h2>₹ {{ totalRevenue | number:'1.2-2' }}</h2>
+  </div>
+
+  <div class="stat-card bills">
+    <h3>🧾 Total Bills</h3>
+    <h2>{{ totalBills }}</h2>
+  </div>
+
+  <div class="stat-card customers">
+    <h3>👥 Customers</h3>
+    <h2>{{ totalCustomers }}</h2>
+  </div>
+
+  <div class="stat-card fuel">
+    <h3>⛽ Fuel Sold</h3>
+    <h2>{{ totalFuelSold }} L</h2>
+  </div>
+
+</div>
+
+<!-- ===========================
+     Today's Analytics
+=========================== -->
+
+<h2 class="section-title">
+  📈 Today's Analytics
+</h2>
+
+<div class="stats-grid">
+
+  <div class="stat-card revenue">
+    <h3>📅 Today's Revenue</h3>
+    <h2>₹ {{ todayRevenue | number:'1.2-2' }}</h2>
+  </div>
+
+  <div class="stat-card bills">
+    <h3>🧾 Today's Bills</h3>
+    <h2>{{ todayBills }}</h2>
+  </div>
+
+  <div class="stat-card customers">
+    <h3>💳 Average Bill</h3>
+    <h2>₹ {{ averageBill | number:'1.2-2' }}</h2>
+  </div>
+
+  <div class="stat-card fuel">
+    <h3>🏆 Highest Bill</h3>
+    <h2>₹ {{ highestBill | number:'1.2-2' }}</h2>
+  </div>
+
+  <div class="stat-card revenue">
+    <h3>📉 Lowest Bill</h3>
+    <h2>₹ {{ lowestBill | number:'1.2-2' }}</h2>
+  </div>
+
+</div>
+
+   <!-- Quick Actions -->
+  <h2 class="section-title">
+    ⚡ Quick Actions
+  </h2>
+
+  <div class="quick-actions">
+
+    <button routerLink="/admin/fuel-prices">
+      ⛽ Fuel Prices
+    </button>
+
+    <button routerLink="/admin/inventory">
+      📦 Inventory
+    </button>
+
+    <button routerLink="/admin/users">
+      👥 Users
+    </button>
+
+    <button routerLink="/admin/reports">
+      📈 Reports
+    </button>
+
+  </div>
+
+  <!-- Analytics -->
+  <h2 class="section-title">
+    📊 Analytics
+  </h2>
+
+  <div class="chart-grid">
+
+    <!-- Revenue -->
+    <div class="chart-card large-chart">
+
+      <div class="card-header">
+        <h3>📈 Revenue Trend</h3>
+        <span>Last 7 Days</span>
+      </div>
+
+      <canvas
+        baseChart
+        [data]="revenueChartData"
+        [type]="$any(revenueChartType)"
+        [options]="revenueChartOptions">
+      </canvas>
+
+    </div>
+
+    <!-- Fuel Distribution -->
+    <div class="chart-card">
+
+      <div class="card-header">
+        <h3>⛽ Fuel Distribution</h3>
+      </div>
+
+      <canvas
+        baseChart
+        [data]="fuelChartData"
+        [type]="$any(fuelChartType)">
+      </canvas>
+
+    </div>
+
+    <!-- Fuel Sales -->
+    <div class="chart-card full-width">
+
+      <div class="card-header">
+        <h3>📊 Fuel Sales</h3>
+      </div>
+
+      <canvas
+        baseChart
+        [data]="salesChartData"
+        [type]="$any(salesChartType)"
+        [options]="salesChartOptions">
+      </canvas>
+
+    </div>
+
+  </div>
+
+
+  <!-- Recent Transactions -->
+  <h2 class="section-title">
+    📋 Recent Transactions
+  </h2>
+
+  <div class="table-card">
+
+    <table class="bill-table">
+
+      <thead>
+
+        <tr>
+
+          <th>Invoice</th>
+          <th>Customer</th>
+          <th>Vehicle</th>
+          <th>Fuel</th>
+          <th>Total</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let bill of recentBills">
+
+          <td>{{ bill.invoiceNo }}</td>
+          <td>{{ bill.customerName }}</td>
+          <td>{{ bill.vehicleNumber }}</td>
+          <td>{{ bill.fuelType }}</td>
+          <td>₹ {{ bill.total }}</td>
+
+        </tr>
+
+        <tr *ngIf="recentBills.length === 0">
+
+          <td colspan="5" style="text-align:center">
+            No Bills Available
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

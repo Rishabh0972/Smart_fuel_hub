@@ -1,0 +1,35 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <h1>⛽ Smart Fuel Hub</h1>
+
+    <p>Fuel Management System</p>
+
+    <input
+      type="text"
+      placeholder="Username"
+      [(ngModel)]="username">
+
+    <input
+      type="password"
+      placeholder="Password"
+      [(ngModel)]="password">
+
+    <button (click)="login()">
+      Login
+    </button>
+
+    <p class="error">{{message}}</p>
+
+    <hr>
+
+    <h3>Demo Credentials</h3>
+
+    <p><b>Admin</b> / 1234</p>
+
+    <p><b>User</b> / 1234</p>
+
+  </div>
+
+</div>

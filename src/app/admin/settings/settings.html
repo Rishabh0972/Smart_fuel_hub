@@ -1,0 +1,146 @@
+<div class="settings-container">
+
+    <div class="page-header">
+        <h2>⚙️ Settings</h2>
+        <p>Manage Fuel Hub Configuration</p>
+    </div>
+
+    <!-- ================= ADMIN ================= -->
+
+    <div class="settings-card">
+
+        <h3>👤 Admin Information</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Admin Name</label>
+                <input type="text" [(ngModel)]="settings.adminName">
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" [(ngModel)]="settings.adminEmail">
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" [(ngModel)]="settings.adminPhone">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= PUMP ================= -->
+
+    <div class="settings-card">
+
+        <h3>🏢 Pump Information</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Pump Name</label>
+                <input type="text" [(ngModel)]="settings.pumpName">
+            </div>
+
+            <div class="form-group">
+                <label>GST Number</label>
+                <input type="text" [(ngModel)]="settings.gstNumber">
+            </div>
+
+            <div class="form-group full-width">
+                <label>Address</label>
+                <textarea rows="3" [(ngModel)]="settings.pumpAddress"></textarea>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= FUEL PRICES ================= -->
+
+    <div class="settings-card">
+
+        <h3>⛽ Fuel Prices</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Petrol (₹)</label>
+                <input type="number" [(ngModel)]="fuelPrices.petrol">
+            </div>
+
+            <div class="form-group">
+                <label>Diesel (₹)</label>
+                <input type="number" [(ngModel)]="fuelPrices.diesel">
+            </div>
+
+            <div class="form-group">
+                <label>EV (₹)</label>
+                <input type="number" [(ngModel)]="fuelPrices.ev">
+            </div>
+
+            <div class="form-group">
+                <label>Air (₹)</label>
+                <input type="number" [(ngModel)]="fuelPrices.air">
+            </div>
+
+            <div class="form-group">
+                <label>Car Wash (₹)</label>
+                <input type="number" [(ngModel)]="fuelPrices.wash">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= BILLING ================= -->
+
+    <div class="settings-card">
+
+        <h3>💰 Billing Settings</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>GST (%)</label>
+                <input type="number" [(ngModel)]="settings.gstPercent">
+            </div>
+
+            <div class="form-group">
+                <label>Default Discount (%)</label>
+                <input type="number" [(ngModel)]="settings.defaultDiscount">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= BUTTONS ================= -->
+
+    <div class="button-group">
+
+        <button class="save-btn" (click)="saveSettings()">
+            💾 Save Settings
+        </button>
+
+        <button class="reset-btn" (click)="resetSettings()">
+            🔄 Reset
+        </button>
+
+    </div>
+
+    <!-- ================= TOAST ================= -->
+
+    <div
+        class="toast"
+        *ngIf="showToast"
+        [ngClass]="toastType">
+
+        {{ toastMessage }}
+
+    </div>
+
+</div>

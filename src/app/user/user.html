@@ -1,0 +1,62 @@
+<div class="layout">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>⛽ Smart Fuel Hub</h2>
+
+        <ul>
+
+            <li routerLink="/user/dashboard">
+    🏠 Dashboard
+</li>
+
+<li routerLink="/user/fuel">
+    ⛽ Fuel Calculator
+</li>
+
+<li routerLink="/user/bill">
+    🧾 Bill Generator
+</li>
+
+<li routerLink="/user/bill-history">
+    📄 Bill History
+</li>
+
+<li routerLink="/user/settings">
+    ⚙️ Settings
+</li>
+
+<li (click)="logout()">
+    🚪 Logout
+</li>
+        </ul>
+
+        <button class="logout" (click)="logout()">
+
+            Logout
+
+        </button>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main">
+
+        <header class="navbar">
+
+            <h2>Welcome Back 👋</h2>
+
+        </header>
+
+        <div class="content">
+
+            <router-outlet></router-outlet>
+
+        </div>
+
+    </main>
+
+</div>

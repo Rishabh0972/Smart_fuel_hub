@@ -1,0 +1,112 @@
+<div class="admin-layout">
+
+  <!-- ================= Sidebar ================= -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h2>⛽ {{ settings.pumpName || 'Smart Fuel Hub' }}</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <nav>
+
+      <a routerLink="dashboard"
+         routerLinkActive="active">
+
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+
+      </a>
+
+      <a routerLink="fuel-prices"
+         routerLinkActive="active">
+
+        <span class="nav-icon">⛽</span>
+        <span>Fuel Prices</span>
+
+      </a>
+
+      <a routerLink="inventory"
+         routerLinkActive="active">
+
+        <span class="nav-icon">📦</span>
+        <span>Inventory</span>
+
+      </a>
+
+      <a routerLink="users"
+         routerLinkActive="active">
+
+        <span class="nav-icon">👥</span>
+        <span>Users</span>
+
+      </a>
+
+      <a routerLink="settings"
+         routerLinkActive="active">
+
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+
+      </a>
+
+      <a routerLink="activity-logs"
+         routerLinkActive="active">
+
+        <span class="nav-icon">📋</span>
+        <span>Activity Logs</span>
+
+      </a>
+
+      <a routerLink="backup"
+         routerLinkActive="active">
+
+        <span class="nav-icon">💾</span>
+        <span>Backup</span>
+
+      </a>
+
+    </nav>
+
+    <button
+      class="logout-btn"
+      (click)="logout()">
+
+      🚪 Logout
+
+    </button>
+
+  </aside>
+
+  <!-- ================= Main Content ================= -->
+
+  <div class="content">
+
+    <!-- Top Navbar -->
+
+    <header class="topbar">
+
+      <h1>
+        Welcome {{ settings.adminName || 'Admin' }} 👋
+      </h1>
+
+      <div class="profile">
+
+        👤 {{ settings.adminName || 'Admin' }}
+
+      </div>
+
+    </header>
+
+    <!-- Page Content -->
+
+    <div class="page-content">
+
+      <router-outlet></router-outlet>
+
+    </div>
+
+  </div>
+
+</div>

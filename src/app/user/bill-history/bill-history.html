@@ -1,0 +1,215 @@
+<div class="history-container">
+
+    <div class="header">
+
+        <h1>📄 Bill History</h1>
+
+        <p>View all generated customer bills.</p>
+
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            placeholder="Search by Invoice, Customer or Vehicle..."
+            [(ngModel)]="search"
+            (input)="filterBills()">
+
+    </div>
+
+    <div class="stats-grid">
+
+    <div class="stat-card blue">
+
+        <h3>Total Bills</h3>
+
+        <h1>{{totalBills}}</h1>
+
+    </div>
+
+    <div class="stat-card green">
+
+        <h3>Total Revenue</h3>
+
+        <h1>₹ {{totalRevenue}}</h1>
+
+    </div>
+
+    <div class="stat-card orange">
+
+        <h3>Average Bill</h3>
+
+        <h1>₹ {{averageBill | number:'1.0-0'}}</h1>
+
+    </div>
+
+    <div class="stat-card purple">
+
+        <h3>Highest Bill</h3>
+
+        <h1>₹ {{highestBill}}</h1>
+
+    </div>
+
+</div>
+
+<div class="filter-buttons">
+
+   <button
+(click)="applyFilter('All')"
+[class.active]="selectedFilter==='All'">
+
+All
+
+</button>
+
+<button
+(click)="applyFilter('Today')"
+[class.active]="selectedFilter==='Today'">
+
+Today
+
+</button>
+
+<button
+(click)="applyFilter('Week')"
+[class.active]="selectedFilter==='Week'">
+
+This Week
+
+</button>
+
+<button
+(click)="applyFilter('Month')"
+[class.active]="selectedFilter==='Month'">
+
+This Month
+
+</button>
+
+<button
+(click)="applyFilter('Year')"
+[class.active]="selectedFilter==='Year'">
+
+This Year
+
+</button>
+
+</div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Invoice</th>
+
+                <th>Customer</th>
+
+                <th>Vehicle</th>
+
+                <th>Fuel</th>
+
+                <th>Qty</th>
+
+                <th>Total</th>
+
+                <th>Date</th>
+
+                <th>Status</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr *ngFor="let bill of filteredBills">
+
+                <td>{{bill.invoiceNo}}</td>
+
+                <td>{{bill.customerName}}</td>
+
+                <td>{{bill.vehicleNumber}}</td>
+
+                <td>{{bill.fuelType}}</td>
+
+                <td>{{bill.quantity}} L</td>
+
+                <td>₹ {{bill.total}}</td>
+
+                <td>{{bill.date}}</td>
+
+                <td>
+
+    <span class="status">
+
+        {{bill.status}}
+
+    </span>
+
+</td>
+
+<td>
+
+    <div class="action-buttons">
+
+        <button
+        class="view-btn"
+        (click)="viewBill(bill)">
+
+            👁
+
+        </button>
+
+        <button
+        class="print-btn"
+        (click)="printBill(bill)">
+
+            🖨
+
+        </button>
+
+        <button
+        class="pdf-btn"
+        (click)="downloadPDF(bill)">
+
+            📥
+
+        </button>
+
+        <button
+        class="delete-btn"
+        (click)="deleteBill(bill.invoiceNo)">
+
+            🗑
+
+        </button>
+
+    </div>
+
+</td>
+
+                
+
+            </tr>
+
+            <tr *ngIf="filteredBills.length===0">
+
+                <td colspan="8">
+
+                    No Bills Found
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
