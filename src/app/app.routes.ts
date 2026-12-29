@@ -51,18 +51,6 @@ export const routes: Routes = [
         import('./admin/settings/settings').then(m => m.SettingsComponent)
     },
 
-    {
-      path: 'activity-logs',
-      loadComponent: () =>
-        import('./admin/activity-logs/activity-logs').then(m => m.ActivityLogsComponent)
-    },
-
-    {
-      path: 'backup',
-      loadComponent: () =>
-        import('./admin/backup/backup').then(m => m.BackupComponent)
-    }
-
   ]
 },
   {

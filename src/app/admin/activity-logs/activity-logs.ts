@@ -1,9 +1,0 @@
-import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-activity-logs',
-  imports: [],
-  templateUrl: './activity-logs.html',
-  styleUrl: './activity-logs.css',
-})
-export class ActivityLogsComponent {}
