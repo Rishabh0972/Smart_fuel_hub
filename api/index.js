@@ -1,4 +1,4 @@
-{
-  "version": 2,
-  "buildCommand": "npm run build"
-}
+
+import { reqHandler } from '../dist/smart-fuel-hub/server/server.mjs';
+
+export default reqHandler;
