@@ -1,62 +1,75 @@
+
 <div class="layout">
 
-    <!-- Sidebar -->
+  <!-- Mobile Menu Button -->
+  <button
+    class="user-menu-toggle"
+    type="button"
+    (click)="toggleMobileMenu()"
+    aria-label="Toggle navigation">
+    ☰
+  </button>
 
-    <aside class="sidebar">
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.mobile-open]="isMobileMenuOpen">
 
-        <h2>⛽ Smart Fuel Hub</h2>
+    <h2>⛽ Smart Fuel Hub</h2>
 
-        <ul>
+    <ul>
 
-            <li routerLink="/user/dashboard">
-    🏠 Dashboard
-</li>
+      <li routerLink="/user/dashboard"
+          routerLinkActive="active"
+          (click)="closeMobileMenu()">
+        🏠 Dashboard
+      </li>
 
-<li routerLink="/user/fuel">
-    ⛽ Fuel Calculator
-</li>
+      <li routerLink="/user/fuel"
+          routerLinkActive="active"
+          (click)="closeMobileMenu()">
+        ⛽ Fuel Calculator
+      </li>
 
-<li routerLink="/user/bill">
-    🧾 Bill Generator
-</li>
+      <li routerLink="/user/bill"
+          routerLinkActive="active"
+          (click)="closeMobileMenu()">
+        🧾 Bill Generator
+      </li>
 
-<li routerLink="/user/bill-history">
-    📄 Bill History
-</li>
+      <li routerLink="/user/bill-history"
+          routerLinkActive="active"
+          (click)="closeMobileMenu()">
+        📄 Bill History
+      </li>
 
-<li routerLink="/user/settings">
-    ⚙️ Settings
-</li>
+      <li routerLink="/user/settings"
+          routerLinkActive="active"
+          (click)="closeMobileMenu()">
+        ⚙️ Settings
+      </li>
 
-<li (click)="logout()">
-    🚪 Logout
-</li>
-        </ul>
+      <li (click)="logout()">
+        🚪 Logout
+      </li>
 
-        <button class="logout" (click)="logout()">
+    </ul>
 
-            Logout
+    <button class="logout" (click)="logout()">
+      Logout
+    </button>
 
-        </button>
+  </aside>
 
-    </aside>
+  <!-- Main -->
+  <main class="main">
 
-    <!-- Main -->
+    <header class="navbar">
+      <h2>Welcome Back 👋</h2>
+    </header>
 
-    <main class="main">
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
 
-        <header class="navbar">
-
-            <h2>Welcome Back 👋</h2>
-
-        </header>
-
-        <div class="content">
-
-            <router-outlet></router-outlet>
-
-        </div>
-
-    </main>
+  </main>
 
 </div>

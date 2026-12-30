@@ -249,3 +249,243 @@
 }
 
 }
+
+
+/* ======================================
+   ADMIN DASHBOARD RESPONSIVE DESIGN
+====================================== */
+
+.dashboard,
+.dashboard * {
+    box-sizing: border-box;
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.dashboard-header > div,
+.stat-card,
+.chart-card,
+.table-card {
+    min-width: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+
+    .dashboard {
+        padding: 20px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 28px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-card h2 {
+        font-size: 28px;
+        overflow-wrap: anywhere;
+    }
+
+    .chart-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .large-chart,
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    .chart-card {
+        padding: 16px;
+        min-width: 0;
+    }
+
+    .chart-card canvas {
+        max-width: 100% !important;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        padding: 12px;
+        min-height: auto;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-header p {
+        font-size: 14px;
+    }
+
+    .date {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .section-title {
+        font-size: 20px;
+        margin: 25px 0 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .stat-card {
+        padding: 15px 11px;
+        border-radius: 13px;
+    }
+
+    .stat-card h3 {
+        font-size: 13px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+        overflow-wrap: anywhere;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .quick-actions button {
+        padding: 14px 8px;
+        font-size: 13px;
+        min-width: 0;
+    }
+
+    .chart-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .chart-card,
+    .large-chart {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 14px;
+    }
+
+    .chart-card h3 {
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+
+    .card-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .card-header span {
+        font-size: 12px;
+    }
+
+    .chart-card canvas,
+    .large-chart canvas {
+        width: 100% !important;
+        max-width: 100%;
+        height: 230px !important;
+    }
+
+    .table-card {
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .bill-table {
+        width: 100%;
+        min-width: 650px;
+        border-collapse: collapse;
+    }
+
+    .bill-table th,
+    .bill-table td {
+        padding: 12px 10px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .dashboard {
+        padding: 9px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 20px;
+    }
+
+    .stat-card {
+        padding: 12px 8px;
+    }
+
+    .stat-card h3 {
+        font-size: 11px;
+    }
+
+    .stat-card h2 {
+        font-size: 19px;
+    }
+
+    .quick-actions button {
+        font-size: 12px;
+        padding: 12px 5px;
+    }
+
+    .chart-card canvas,
+    .large-chart canvas {
+        height: 200px !important;
+    }
+
+}

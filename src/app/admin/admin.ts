@@ -37,6 +37,8 @@ export class AdminComponent implements OnInit {
     defaultDiscount: 0
   };
 
+  isMobileMenuOpen = false;
+
   constructor(
     private router: Router,
     private settingsService: SettingsService
@@ -53,6 +55,14 @@ export class AdminComponent implements OnInit {
     });
 
   }
+
+  toggleMobileMenu(): void {
+  this.isMobileMenuOpen = !this.isMobileMenuOpen;
+}
+
+closeMobileMenu(): void {
+  this.isMobileMenuOpen = false;
+}
 
   logout(): void {
 

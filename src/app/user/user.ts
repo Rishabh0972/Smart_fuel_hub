@@ -15,6 +15,17 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 export class UserComponent {
 
   constructor(private router: Router){}
+  
+  isMobileMenuOpen = false;
+
+
+  toggleMobileMenu(): void {
+  this.isMobileMenuOpen = !this.isMobileMenuOpen;
+}
+
+closeMobileMenu(): void {
+  this.isMobileMenuOpen = false;
+}
 
   logout(){
     this.router.navigate(['/']);

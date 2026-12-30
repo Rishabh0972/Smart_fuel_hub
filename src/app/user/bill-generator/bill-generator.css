@@ -246,3 +246,142 @@
     }
 
 }
+
+
+/* ==================================
+   CUSTOMER INVOICE RESPONSIVE DESIGN
+================================== */
+
+.bill-container,
+.bill-card,
+.invoice-print {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+
+  .bill-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 12px;
+    overflow-x: hidden;
+  }
+
+  .bill-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 18px 12px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .invoice-header {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .invoice-header h1 {
+    font-size: 22px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .invoice-header p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .invoice-title {
+    font-size: 20px;
+    margin: 15px 0;
+  }
+
+  .info-table,
+  .bill-table {
+    width: 100%;
+    table-layout: fixed;
+    margin-bottom: 16px;
+  }
+
+  .info-table td,
+  .bill-table td,
+  .bill-table th {
+    padding: 9px 6px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .grand-total {
+    padding: 12px;
+    margin-top: 15px;
+  }
+
+  .grand-total span {
+    font-size: 14px;
+  }
+
+  .grand-total h1 {
+    font-size: 27px;
+  }
+
+  .invoice-footer {
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 25px;
+  }
+
+  .footer-left,
+  .footer-right {
+    width: 100%;
+  }
+
+  .thankyou {
+    margin-top: 22px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .print-btn,
+  .download-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .bill-container {
+    padding: 7px;
+  }
+
+  .bill-card {
+    padding: 14px 9px;
+  }
+
+  .invoice-header h1 {
+    font-size: 19px;
+  }
+
+  .invoice-title {
+    font-size: 17px;
+  }
+
+  .info-table td,
+  .bill-table td,
+  .bill-table th {
+    font-size: 11px;
+    padding: 7px 4px;
+  }
+
+  .grand-total h1 {
+    font-size: 24px;
+  }
+
+}

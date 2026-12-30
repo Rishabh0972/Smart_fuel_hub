@@ -255,3 +255,151 @@ box-shadow:0 5px 15px rgba(0,0,0,.1);
 padding:50px;
 
 }
+
+
+/* USER MOBILE RESPONSIVE MENU */
+
+.user-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+
+  .layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+  }
+
+  .user-menu-toggle {
+    display: flex;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1002;
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    align-items: center;
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1001;
+    width: 270px;
+    max-width: 85vw;
+    height: 100dvh;
+    padding: 75px 18px 20px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform .3s ease;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .sidebar li {
+    font-size: 15px;
+    padding: 13px;
+  }
+
+  .main {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .navbar {
+    height: auto;
+    min-height: 65px;
+    padding: 12px 12px 12px 65px;
+  }
+
+  .navbar h2 {
+    font-size: 19px;
+  }
+
+  .content {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    overflow-x: auto;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .navbar h2 {
+    font-size: 17px;
+  }
+
+  .sidebar {
+    max-width: 85vw;
+  }
+
+}
+
+
+
+/* =====================================
+   USER NAVBAR HEADER FIX
+===================================== */
+
+.navbar {
+    width: 100%;
+    height: 75px !important;
+    min-height: 75px !important;
+    flex: 0 0 75px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 30px;
+    background: #fff;
+    overflow: visible;
+}
+
+.navbar h2 {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .navbar {
+        height: 65px !important;
+        min-height: 65px !important;
+        flex-basis: 65px;
+        padding: 0 12px 0 65px;
+    }
+
+    .navbar h2 {
+        font-size: 19px !important;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .navbar h2 {
+        font-size: 17px !important;
+    }
+}

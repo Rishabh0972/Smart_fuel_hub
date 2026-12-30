@@ -32,7 +32,7 @@
 
         <h3>Total Revenue</h3>
 
-        <h1>₹ {{totalRevenue}}</h1>
+       <h1>₹ {{totalRevenue | number:'1.2-2'}}</h1>
 
     </div>
 
@@ -40,15 +40,14 @@
 
         <h3>Average Bill</h3>
 
-        <h1>₹ {{averageBill | number:'1.0-0'}}</h1>
-
+       <h1>₹ {{averageBill | number:'1.2-2'}}</h1>
     </div>
 
     <div class="stat-card purple">
 
         <h3>Highest Bill</h3>
 
-        <h1>₹ {{highestBill}}</h1>
+        <h1>₹ {{highestBill | number:'1.2-2'}}</h1>
 
     </div>
 
@@ -98,6 +97,8 @@ This Year
 
 </div>
 
+<div class="table-wrapper">
+
     <table>
 
         <thead>
@@ -140,7 +141,7 @@ This Year
 
                 <td>{{bill.quantity}} L</td>
 
-                <td>₹ {{bill.total}}</td>
+               <td>₹ {{bill.total | number:'1.2-2'}}</td>
 
                 <td>{{bill.date}}</td>
 

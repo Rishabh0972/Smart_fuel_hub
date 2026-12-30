@@ -1,8 +1,19 @@
+
 <div class="admin-layout">
 
-  <!-- ================= Sidebar ================= -->
+  <!-- Mobile Menu Button -->
+  <button
+    class="mobile-menu-toggle"
+    type="button"
+    (click)="toggleMobileMenu()"
+    aria-label="Toggle navigation menu">
+    ☰
+  </button>
 
-  <aside class="sidebar">
+  <!-- Sidebar -->
+  <aside
+    class="sidebar"
+    [class.mobile-open]="isMobileMenuOpen">
 
     <div class="logo">
       <h2>⛽ {{ settings.pumpName || 'Smart Fuel Hub' }}</h2>
@@ -12,43 +23,38 @@
     <nav>
 
       <a routerLink="dashboard"
-         routerLinkActive="active">
-
+         routerLinkActive="active"
+         (click)="closeMobileMenu()">
         <span class="nav-icon">📊</span>
         <span>Dashboard</span>
-
       </a>
 
       <a routerLink="fuel-prices"
-         routerLinkActive="active">
-
+         routerLinkActive="active"
+         (click)="closeMobileMenu()">
         <span class="nav-icon">⛽</span>
         <span>Fuel Prices</span>
-
       </a>
 
       <a routerLink="inventory"
-         routerLinkActive="active">
-
+         routerLinkActive="active"
+         (click)="closeMobileMenu()">
         <span class="nav-icon">📦</span>
         <span>Inventory</span>
-
       </a>
 
       <a routerLink="users"
-         routerLinkActive="active">
-
+         routerLinkActive="active"
+         (click)="closeMobileMenu()">
         <span class="nav-icon">👥</span>
         <span>Users</span>
-
       </a>
 
       <a routerLink="settings"
-         routerLinkActive="active">
-
+         routerLinkActive="active"
+         (click)="closeMobileMenu()">
         <span class="nav-icon">⚙️</span>
         <span>Settings</span>
-
       </a>
 
     </nav>
@@ -56,18 +62,13 @@
     <button
       class="logout-btn"
       (click)="logout()">
-
       🚪 Logout
-
     </button>
 
   </aside>
 
-  <!-- ================= Main Content ================= -->
-
+  <!-- Main Content -->
   <div class="content">
-
-    <!-- Top Navbar -->
 
     <header class="topbar">
 
@@ -76,19 +77,13 @@
       </h1>
 
       <div class="profile">
-
         👤 {{ settings.adminName || 'Admin' }}
-
       </div>
 
     </header>
 
-    <!-- Page Content -->
-
     <div class="page-content">
-
       <router-outlet></router-outlet>
-
     </div>
 
   </div>
